@@ -63,12 +63,10 @@
 
     .c-programacio__main-title {
       font-family: $font-family-poster;
-      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.015em;
       text-wrap: balance;
-      color: $color-blanc-trencat;
       margin: 0;
       text-shadow: 0 2px 14px $negre-55;
     }
@@ -105,13 +103,13 @@
     font-family: variables.$font-family;
     font-size: clamp(1.5rem, 3.5vw, 2.75rem);
     line-height: 1.15;
-    margin: 0 0 0.85rem;
+    margin: 1 0 0.85rem;
     text-align: left;
   }
 
   &__lead {
-    max-width: 65ch;
-    font-size: 1rem;
+    max-width: 90ch;
+    font-size: clamp(1rem, 2.5vh, 1.2rem);
     text-align: justify;
     line-height: 1.65;
     font-family: $font-family-footer;
@@ -132,7 +130,7 @@
   }
 
   p {
-    font-size: 1rem;
+    font-size: clamp(1rem, 2.5vh, 1.2rem);
     line-height: 1.6;
     color: variables.$lila-fosc-80;
     font-family: $font-family-footer;
@@ -307,4 +305,16 @@
       border-radius: 4px;
     }
   }
+}
+
+.c-programacio__main-title{
+  color: $color-blanc-trencat;
+    font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+    font-family: $font-family-poster;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+    text-shadow: 0 2px 14px $negre-55;
 }

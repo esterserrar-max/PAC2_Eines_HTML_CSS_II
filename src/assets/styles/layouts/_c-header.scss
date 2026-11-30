@@ -1,3 +1,4 @@
+@use "../variables";
 @layer reset, layout, components;
 
 @layer layout {
@@ -7,6 +8,10 @@
     left: 0;
     width: 100%;
     z-index: 999;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
   }
 
   .c-site-nav {
@@ -26,6 +31,20 @@
     }
   }
 
+  .c-site-logo {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    img {
+      display: block;
+      max-width: 120px;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+
   .c-site-header__burger {
     display: none;
   }
@@ -37,10 +56,18 @@
       justify-content: center;
       width: 2.6rem;
       height: 2.6rem;
+      order: 1;
+    }
+
+    .c-site-logo {
+      order: 2;
+      margin-left: auto;
     }
 
     .c-site-nav {
       display: none;
+      order: 3;
+      width: 100%;
 
       &.is-open {
         display: block;
@@ -57,19 +84,18 @@
 
 @layer components {
   .c-site-header {
-    background-color: #241338;
+    background-color: variables.$color-lila-fosc;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 2px solid #bba078;
   }
 
   .c-site-nav {
     background-color: #241338;
-    padding: 0.75rem 1.25rem;
-    border-bottom: 2px solid #bba078;
 
     :is(a, .c-site-nav__link) {
       font-size: 0.95rem;
       font-weight: 600;
-      color: #fff; 
-      text-decoration: none; 
+      text-decoration: none;
       padding: 0.35rem 0;
       transition: color 0.25s ease, transform 0.25s ease;
 
@@ -80,16 +106,15 @@
         bottom: 0;
         width: 100%;
         height: 2px;
-        background-color: #bba078;
+        background-color: variables.$color-daurat-calid;
         border-radius: 999px;
         transform: scaleX(0);
-        transform-origin: center; // Prova "left" si prefereixes que creixi d'esquerra a dreta
+        transform-origin: center;
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       &:hover,
       &:focus-visible {
-        color: #f3e5ab;
         transform: translateY(-2px);
 
         &::after {
@@ -98,11 +123,9 @@
       }
     }
 
-    // Botó destacat (Inscripció): animació de pols suau i elevació
     .c-site-nav__link--cta {
       padding: 0.45rem 1rem;
-      background-color: #bba078;
-      color: #241338;
+      background-color: variables.$color-daurat-calid;
       font-weight: 700;
       border-radius: 6px;
       box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
@@ -118,8 +141,7 @@
 
       &:hover,
       &:focus-visible {
-        background-color: #f3e5ab;
-        color: #241338;
+        background-color: variables.$color-daurat-clar;
         transform: translateY(-2px) scale(1.02);
         box-shadow: 0 6px 14px rgb(187 160 120 / 35%);
       }
@@ -128,12 +150,34 @@
 
   @media (width <= 768px) {
     .c-site-header__burger {
-      background-color: #241338;
-      color: #f3e5ab; 
-      border: 1px solid #bba078;
+      background-color: variables.$color-lila-fosc;
+      color: variables.$color-daurat-clar;
+      border: 1px solid variables.$color-daurat-calid;
       border-radius: 6px;
       font-size: 1.2rem;
       cursor: pointer;
     }
+  }
+}
+
+// Fora de @layer perquè tingui la mateixa prioritat que el reboot de Bootstrap
+.c-site-header .c-site-nav a,
+.c-site-header .c-site-nav .c-site-nav__link {
+  color: variables.$color-blanc;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: variables.$color-daurat-clar;
+  }
+}
+
+// Excepció del botó CTA perquè mantingui el text fosc sobre fons daurat
+.c-site-header .c-site-nav .c-site-nav__link--cta {
+  color: variables.$color-lila-fosc;
+
+  &:hover,
+  &:focus-visible {
+    color: variables.$color-lila-fosc;
   }
 }

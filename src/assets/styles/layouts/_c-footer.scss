@@ -1,5 +1,4 @@
 @use "../variables";
-@use "../dependencies" as *;
 @layer layout, components;
 
 @layer layout {
@@ -9,7 +8,6 @@
     gap: 2rem;
     background-color: variables.$color-lila-profund;
     padding: 3rem;
-    color: variables.$color-daurat-clar;
 
     > * {
       min-width: 0;
@@ -114,26 +112,37 @@
       color:var(--ng-ink);
     }
   }
+}
 
-  .c-footer-informacio {
-    font-size: clamp(0.9rem, 2vh, 1.4rem);
-    padding:1rem 0;
+// Codi fora de la cascada perquè Bootstrap no trepitji el seu estil
 
-    &__titol {
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      font-size: 1rem;
-    }
+.c-footer__navs{
+  margin: 3rem 0;
+  padding: 0;
+  align-items: start;
+}
 
-    &__list {
-      list-style: none;
-      padding-left: 0;
-      display: grid;
-      gap: 0.35rem;  
-    }
+.c-footer-informacio__titol{
+  margin: auto;
+  padding: 0;
+  align-items: center;
+  color: variables.$color-daurat-calid;
+  font-size: clamp(0.8rem, 3vh, 1rem);
+}
 
-    &__item {
-      list-style: none;
-    }
-  }
+.c-footer-informacio__list{
+  margin: auto;
+  padding: 1rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.c-footer a{
+list-style: none;
+text-decoration: none;
+align-items: center;
+}
+
+.c-footer__copy, .c-footer a{
+  color: variables.$color-daurat-clar;
 }

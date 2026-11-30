@@ -103,7 +103,6 @@
       line-height: 1.12;
       letter-spacing: -0.015em;
       text-wrap: balance;
-      color: variables.$color-blanc-trencat;
       margin: 0;
       text-shadow: 0 2px 14px variables.$negre-55;
     }
@@ -114,7 +113,7 @@
       font-size: 0.75rem;
       line-height: 1.3;
       letter-spacing: 0.02em;
-      text-align: right;
+      text-align: left;
 
       @media (width <= 480px) {
         text-align: center;
@@ -123,7 +122,6 @@
 
     &__title {
       font-family: variables.$font-family;
-      font-size: clamp(1.5rem, 3vw, 2.35rem);
       line-height: 1.2;
       margin-bottom: 0.75rem;
       color: variables.$color-negre;
@@ -131,11 +129,11 @@
 
     &__lead {
       font-family: variables.$font-family-footer;
-      font-size: 1rem;
       line-height: 1.65;
       text-align: justify;
       color: variables.$color-negre;
       padding: 0.5rem 0;
+      font-size: clamp(1rem, 2.5vh, 1.2rem);
     }
     
     &__lead-list {
@@ -143,7 +141,7 @@
       padding-left: 1.5rem;
       list-style-type: disc;
       font-family: variables.$font-family-footer;
-      font-size: 1rem;
+      font-size: clamp(0.9rem, 2.5vh, 1.2rem);
       line-height: 1.65;
       color: variables.$color-negre;
     }
@@ -154,7 +152,7 @@
       padding-left: 1.75rem;
       max-width: 55ch;
       list-style-type: circle;
-      font-size: 0.95rem;
+      font-size: clamp(0.8rem, 2.5vh, 1.1rem);
     }
 
     &__subtitle {
@@ -219,4 +217,16 @@
       }
     }
   }
+}
+
+.c-concurs__header h1{
+  color: variables.$color-blanc-trencat;
+  font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+  font-family: $font-family-poster;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0;
+  text-shadow: 0 2px 14px $negre-55;
 }

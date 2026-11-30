@@ -9,6 +9,7 @@
  * Import dependencies & variables first
  */
 @import "variables";
+@import "./dependencies";
 
 /**
  * Import Bootstrap (fora de @layer perquè Stylelint no marqui invalid position en @import)
@@ -18,6 +19,7 @@
 /**
  * Import layouts & components
  */
+ 
 @import "./layouts/l-main";
 @import "./c.jornades";
 @import "./layouts/c-sidebar";
@@ -26,4 +28,5 @@
 @import "./layouts/c-concurs";
 @import "./layouts/programacio";
 @import "./layouts/c-registre-inscripcions";
-@import "./layouts/c-footer"
+@import "./layouts/c-footer";
+

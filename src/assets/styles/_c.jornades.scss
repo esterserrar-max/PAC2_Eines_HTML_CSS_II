@@ -1,4 +1,4 @@
-@use "./dependencies" as *;
+@use "./variables";
 @layer reset, layout, components;
 
 @layer reset {
@@ -46,35 +46,24 @@
 @layer components {
   .c-jornades__header {
     background-image:
-      linear-gradient($lila-fosc-15, $lila-fosc-20),
+      linear-gradient(variables.$lila-fosc-15, variables.$lila-fosc-20),
       url('/src/assets/images/hero.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     box-shadow:
-      inset 0 0 60px $negre-25,
-      0 4px 12px $gris-ombra-30;
+      inset 0 0 60px variables.$negre-25,
+      0 4px 12px variables.$gris-ombra-30;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     min-height: 320px;
-    border-bottom: 3px solid $color-daurat-calid;
+    border-bottom: 3px solid variables.$color-daurat-calid;
     padding: 2.5rem 1.5rem;
 
-    .c-jornades__main-title {
-      font-family: $font-family-poster;
-      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-      color: $color-blanc-trencat;
-      margin: 0;
-      text-shadow: 0 2px 14px $negre-55;
-    }
-
+    
     &:has(.c-jornades__hero-credit) {
       padding-bottom: 3.25rem;
     }
@@ -98,7 +87,7 @@
   }
 
   .c-quote-background {
-    background-color: $color-pergami;
+    background-color: variables.$color-pergami;
     margin: 2rem 0 0;
     width: 100%;
     box-sizing: border-box;
@@ -112,10 +101,10 @@
 
       .c-quote__text {
         display: block;
-        font-family: $font-family-quote;
+        font-family: variables.$font-family-quote;
         font-style: italic;
         font-size: 1rem;
-        color: $color-lila-fosc;
+        color: variables.$color-lila-fosc;
       }
 
       .c-quote__dropcap {
@@ -124,14 +113,14 @@
         padding-right: 0.7rem;
         font-weight: 700;
         font-style: normal;
-        color: $color-lila-mitja;
+        color: variables.$color-lila-mitja;
         filter: drop-shadow(1px 1px 2px $lila-fosc-30);
       }
 
       .c-quote-footer {
         margin-top: 1rem;
         font-family: $font-family-footer;
-        color: $lila-fosc-80;
+        color: variables.$lila-fosc-80;
       }
     }
   }
@@ -141,7 +130,7 @@
     container-name: article-cards;
     margin: 3rem 0;
     padding-top: 2rem;
-    font-family: $font-family;
+    font-family: variables.$font-family;
 
     @container article-cards (min-width: 680px) {
       display: grid;
@@ -155,7 +144,7 @@
       line-height: 1.2;
       letter-spacing: -0.01em;
       text-wrap: balance;
-      color: $color-lila-fosc;
+      color: variables.$color-lila-fosc;
       margin-top: 0;
     }
 
@@ -163,7 +152,7 @@
       font-size: clamp(1.65rem, 2.5vw, 2.2rem);
       margin-bottom: 1rem;
       padding-bottom: 0.45rem;
-      border-bottom: 1px solid $daurat-calid-45;
+      border-bottom: 1px solid variables.$daurat-calid-45;
     }
 
     h3 {
@@ -173,7 +162,7 @@
       font-size: clamp(1.25rem, 1.8vw, 1.65rem);
       margin-top: 1.75rem;
       margin-bottom: 0.75rem;
-      color: $lila-fosc-90;
+      color: variables.$lila-fosc-90;
 
       &::before {
         content: "";
@@ -181,7 +170,7 @@
         width: 1.25rem;
         height: 2px;
         border-radius: 999px;
-        background-color: $color-daurat-calid;
+        background-color: variables.$color-daurat-calid;
       }
     }
 
@@ -190,7 +179,7 @@
       line-height: 1.65;
       text-align: justify;
       padding: 0.7rem 0.3rem;
-      font-family: $font-family-footer;
+      font-family: variables.$font-family-footer;
 
       &:first-of-type::first-letter {
         font-size: 3.6rem;
@@ -198,15 +187,15 @@
         line-height: 0.85;
         padding-right: 0.65rem;
         font-weight: 700;
-        color: $color-daurat-calid;
+        color: variables.$color-daurat-calid;
         filter: drop-shadow(1px 1px 2px $lila-fosc-30);
       }
     }
 
     a {
       background-color: $color-lila-fosc;
-      border: $color-blanc-trencat 2px solid;
-      color: $color-gris-clar;
+      border: variables.$color-blanc-trencat 2px solid;
+      color: variables.$color-gris-clar;
       padding: 0.5rem 0.85rem;
       border-radius: 8px;
       text-decoration: none;
@@ -225,7 +214,7 @@
     padding: 2rem 0;
 
     &:has(a) {
-      border-left: 3px solid $color-daurat-calid;
+      border-left: 3px solid variables.$color-daurat-calid;
       padding-left: 1.25rem;
     }
 
@@ -244,67 +233,85 @@
   }
 
   .c-jornades__section-featured {
-    background-color: $color-lila-profund;
-    color: $color-blanc-suau;
+    background-color: variables.$color-lila-profund;
+    color: variables.$color-blanc-suau;
     padding: 2rem;
     border-radius: 8px;
 
     :is(h2, h3, p) {
-      color: $color-daurat-clar;
+      color: variables.$color-daurat-clar;
     }
 
     h2 {
-      border-bottom-color: $daurat-clar-45;
+      border-bottom-color: variables.$daurat-clar-45;
     }
 
     h3::before {
-      background-color: $color-daurat-clar;
+      background-color: variables.$color-daurat-clar;
     }
 
     p:first-of-type::first-letter {
-      color: $color-daurat-clar;
+      color: variables.$color-daurat-clar;
     }
   }
 
   .c-jornades__section--golden {
-    background-color: $color-daurat-calid;
+    background-color: variables.$color-daurat-calid;
     color: $color-lila-fosc;
     padding: 2rem;
     border-radius: 8px;
 
     :where(h2, h3, p) {
-      color: $color-lila-fosc;
+      color: variables.$color-lila-fosc;
     }
 
     h2 {
-      border-bottom-color: $lila-fosc-25;
+      border-bottom-color: variables.$lila-fosc-25;
     }
 
     h3::before {
-      background-color: $color-lila-fosc;
+      background-color: variables.$color-lila-fosc;
     }
 
     p:first-of-type::first-letter {
-      color: $color-lila-fosc;
+      color: variables.$color-lila-fosc;
     }
   }
 
   .c-jornades-titol__gallery {
-    font-family: $font-family-footer;
+    font-family: variables.$font-family-footer;
     padding: 2rem 0;
     text-decoration: underline;
   }
 
   .c-jornades__section + .c-jornades__section {
-    border-top: 4px solid $daurat-calid-40;
+    border-top: 4px solid variables.$daurat-calid-40;
     margin-top: 2.5rem;
     padding-top: 2.5rem;
   }
 
-  .c-divider {
+}
+
+.c-jornades__main-title {
+      font-family: variables.$font-family-poster;
+      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: variables.$color-blanc-trencat;
+      margin: 0;
+      text-shadow: 0 2px 14px $negre-55;
+    }
+
+ .c-divider {
     border: none;
-    border-top: 4px solid $color-daurat-calid;
+    border-top: 4px solid variables.$color-daurat-calid;
     width: 100%;
     margin: 3rem 0;
   }
-}
+
+  .c-jornades__section-link{
+    color:variables.$color-gris-clar;
+    text-decoration: none;
+  }

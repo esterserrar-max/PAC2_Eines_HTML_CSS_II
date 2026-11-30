@@ -49,7 +49,7 @@
     border-right: 2px solid variables.$sidebar-border-20;
 
     &__header {
-      text-align: left;
+      text-align: center;
 
       h1 {
         // Escala segons l'ample real del sidebar (cqi)
@@ -57,32 +57,38 @@
         font-weight: 700;
         line-height: 1.2;
         margin-bottom: 1rem;
-        color: white;
       }
 
       .l-main__poster-date {
         font-size: clamp(0.95rem, 4cqi, 1.15rem);
         font-weight: 600;
-        color: rgb(255 255 255 / 85%);
+        color: variables.$sidebar-date-85;
         letter-spacing: 0.5px;
         margin-bottom: 1.25rem;
       }
 
       .c-jornades__inscripcio-link {
         display: inline-block;
-        background-color: white;
-        color: #241338;
+        background-color: variables.$color-blanc;
+        color: variables.$color-lila-fosc;
         padding: 0.55rem 1rem;
         border-radius: 6px;
         font-weight: 600;
-        text-decoration: none;
         transition: background-color 0.25s ease, color 0.25s ease;
 
         &:hover {
-          background-color: #bba078;
-          color: #241338;
+          background-color: variables.$color-daurat-calid;
+          color: variables.$color-lila-fosc;
         }
       }
     }
   }
+}
+
+.c-sidebar__header h1{
+  color: variables.$color-blanc;
+}
+
+.c-jornades__inscripcio-link {
+  text-decoration: none;
 }
