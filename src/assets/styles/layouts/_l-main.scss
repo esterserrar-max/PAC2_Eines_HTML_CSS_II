@@ -215,8 +215,6 @@
         background-position: center;
 
         &:hover {
-          background: linear-gradient(rgb(10 10 30 / 30%), rgb(10 10 30 / 30%)),
-            url("/src/assets/images/vitrall3.jpg");
           border-color: #00f3ff;
           box-shadow: 0 0 35px rgb(0 243 255 / 70%);
         }
@@ -224,13 +222,11 @@
 
       .l-main__poster-link-programa a {
         background: linear-gradient(rgb(10 10 30 / 60%), rgb(10 10 30 / 60%)),
-          url("/src/assets/images/vitrall2.jpg");
+          url("/src/assets/images/vitrall.jpg");
         background-size: cover;
         background-position: center;
 
         &:hover {
-          background: linear-gradient(rgb(10 10 30 / 30%), rgb(10 10 30 / 30%)),
-            url("/src/assets/images/vitrall2.jpg");
           border-color: #00f3ff;
           box-shadow: 0 0 35px rgb(0 243 255 / 70%);
         }
@@ -243,3 +239,13 @@
   }
 }
 
+.l-main__poster-header h1 a{
+  color:#fff;
+  text-decoration: none;
+}
+
+.l-main__poster-link-concurs a,
+      .l-main__poster-link-programa a{
+        text-decoration: none;
+        color: #fff;
+      }
