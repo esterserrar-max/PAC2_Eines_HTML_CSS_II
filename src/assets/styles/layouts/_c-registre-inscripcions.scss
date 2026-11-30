@@ -24,6 +24,13 @@
     width: 100%;
   }
 
+  .l-registre-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
   .l-registre-main {
     display: flex;
     flex-direction: column;
@@ -31,6 +38,7 @@
     min-width: 0;
     gap: clamp(1.75rem, 3vw, 3rem);
     padding: clamp(1.25rem, 3vw, 2.5rem);
+    box-sizing: border-box;
   }
 }
 
@@ -42,8 +50,9 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    max-width: 100%;
     min-height: 320px;
-    min-block-size: clamp(14rem, 32dvh, 24rem);
+    min-block-size: clamp(14rem, 35dvh, 24rem);
     padding: clamp(1.25rem, 3vw, 2.5rem);
     overflow: hidden;
     background-image:
@@ -60,7 +69,7 @@
       font-family: variables.$font-family-poster;
       font-size: clamp(1rem, 1.5vw, 1.5rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.25;
       letter-spacing: -0.015em;
       text-wrap: balance;
       color: oklch(98% 0.01 80deg);
@@ -70,13 +79,13 @@
 
     &__title {
       text-align: center;
-      font-family: $font-family-poster;
+      font-family: variables.$font-family-poster;
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.015em;
       text-wrap: balance;
       margin: 0;
-      text-shadow: 0 2px 14px $negre-55;
+      text-shadow: 0 2px 14px variables.$negre-55;
     }
   }
 
@@ -101,6 +110,7 @@
       }
     }
   }
+
 
   .c-guia-subscripcio {
     --ng-bg: oklch(88.41% 0.0498 85.129deg);
@@ -143,7 +153,7 @@
     &__lead {
       font-size: clamp(1rem, 1.7vw, 1.2rem);
       line-height: 1.6;
-      max-width: 70ch;
+      max-width: 90ch;
       color: var(--ng-ink-muted);
     }
   }

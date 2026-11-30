@@ -58,6 +58,23 @@
 
   // DISSENY PER A ORDINADOR (A partir de 768px)
   @supports (display: grid) {
+    @media (width < 768px) {
+  .l-main__poster-grid {
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .l-main__poster-header {
+    margin: 0 0 0.5rem;
+  }
+
+  .l-main__poster-link-concurs,
+  .l-main__poster-link-programa {
+    margin-bottom: 0.5rem;
+  }
+}
+
+
     @media (width >= 768px) {
       .l-main__poster-grid {
         display: grid;
@@ -115,7 +132,7 @@
         .l-main__poster-link-concurs a,
         .l-main__poster-link-programa a {
           width: 260px;
-          min-height: 450px;
+          min-height: 350px;
         }
       }
     }
@@ -249,3 +266,9 @@
         text-decoration: none;
         color: #fff;
       }
+
+
+.l-main__poster-link-concurs,
+.l-main__poster-link-programa {
+  padding-left: 0;
+}
