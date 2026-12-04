@@ -243,7 +243,23 @@
     border-left-style: dashed;
   }
 
-  }
+  .c-speaker-card__photo {
+  width: 140px; /* o un tamany contingut dins la targeta */
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 20%; /* prioritzar la part superior per veure cap i espatlles */
+  border-radius: 0;
+  
+  display: block;
+  padding-bottom: 1rem;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+
+}
+
+}
 
 
 @layer layout {
