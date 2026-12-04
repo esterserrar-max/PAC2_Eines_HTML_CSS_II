@@ -79,9 +79,10 @@ forms.forEach((form) => {
 
     const formData = new FormData(form);
     const body = new URLSearchParams(formData).toString();
+    const endpoint = form.getAttribute('action') || window.location.pathname;
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body,
@@ -100,12 +101,13 @@ forms.forEach((form) => {
       console.error('Error enviant el formulari:', error);
       if (statusEl) {
         statusEl.textContent =
-          "No s'ha pogut completar l'enviament en aquest entorn. Un cop publicat a Netlify funcionarà l'enviament real.";
+          "No s'ha pogut completar l'enviament en aquest entorn. Intenta-ho més tard.";
         statusEl.hidden = false;
       }
     }
   });
 });
+
 
 /**
  * Inicialització de GLightbox

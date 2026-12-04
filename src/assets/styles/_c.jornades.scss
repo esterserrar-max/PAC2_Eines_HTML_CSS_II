@@ -257,7 +257,7 @@
 
   .c-jornades__section--golden {
     background-color: variables.$color-daurat-calid;
-    color: $color-lila-fosc;
+    color: variables.$color-lila-fosc;
     padding: 2rem;
     border-radius: 8px;
 
@@ -301,7 +301,7 @@
       text-wrap: balance;
       color: variables.$color-blanc-trencat;
       margin: 0;
-      text-shadow: 0 2px 14px $negre-55;
+      text-shadow: 0 2px 14px variables.$negre-55;
     }
 
  .c-divider {

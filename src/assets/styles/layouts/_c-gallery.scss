@@ -35,7 +35,6 @@
           grid-row: 1 / 3;
 
           // Fem que la imatge destacada ompli tota l'alçada de les 2 files
-          /* stylelint-disable-next-line max-nesting-depth */
           .c-gallery__img {
             height: calc(100% - 2rem); // Deixa espai per al caption si en té
             min-height: 440px;
@@ -55,7 +54,7 @@
     padding: 1rem;
     border-radius: 8px;
 
-    // ÚS DE :has() AMB CRITERI:
+    // ÚS DE :has():
     // Si la galeria conté una imatge destacada, l'emmarquem amb un fons suau
     &:has(.c-gallery__item--featured) {
       background-color: rgb(187 160 120 / 12%);
